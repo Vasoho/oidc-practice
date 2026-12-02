@@ -1,0 +1,24 @@
+name: Test AWS OIDC login
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  whoami:
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - name: Log in to AWS via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::290172088970:role/github-oidc-practice
+          aws-region: us-east-1
+
+      - name: Prove who we are in AWS
+        run: aws sts get-caller-identity
