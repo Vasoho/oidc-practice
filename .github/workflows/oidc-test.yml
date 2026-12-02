@@ -17,8 +17,8 @@ jobs:
       - name: Log in to AWS via OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::290172088970:role/github-oidc-practice
-          aws-region: us-east-1
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
 
       - name: Prove who we are in AWS
         run: aws sts get-caller-identity
